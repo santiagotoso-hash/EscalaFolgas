@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escala de Trabalho</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">E</div>
+        <div>
+          <div class="brand-name">Escala Its da Vila</div>
+          <div class="brand-sub">Gestão de turnos</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-ghost" onclick="importJSON()" title="Importar escala salva">
+          ↑ Importar
+        </button>
+        <button class="btn btn-ghost" onclick="exportCSV()" title="Exportar para Excel">
+          ⬡ CSV
+        </button>
+        <button class="btn btn-accent" onclick="exportJSON()" title="Salvar escala">
+          ↓ Salvar JSON
+        </button>
+        <input type="file" id="importInput" accept=".json" style="display:none" onchange="handleImport(event)">
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- CONFIG PANELS -->
+    <section class="config-grid">
+
+      <div class="panel" id="empPanel">
+        <div class="panel-header">
+          <span class="panel-title">Funcionários</span>
+          <span class="panel-count" id="empCount">0</span>
+        </div>
+        <div class="edit-list" id="empList"></div>
+        <div class="add-row">
+          <input type="text" id="newEmpName" placeholder="Nome">
+          <input type="text" id="newEmpRole" placeholder="Cargo">
+          <button class="btn btn-add" onclick="addEmployee()">+</button>
+        </div>
+      </div>
+
+      <div class="panel" id="shiftPanel">
+        <div class="panel-header">
+          <span class="panel-title">Turnos</span>
+          <span class="panel-count" id="shiftCount">0</span>
+        </div>
+        <div class="edit-list" id="shiftList"></div>
+        <div class="add-row">
+          <input type="text" id="newShiftLabel" placeholder="Nome (ex: Manhã)">
+          <input type="text" id="newShiftSub"   placeholder="Horário (ex: 6–14h)">
+          <button class="btn btn-add" onclick="addShift()">+</button>
+        </div>
+        <div class="palette-wrap">
+          <div class="palette-label">Arraste para o calendário ↓</div>
+          <div class="shifts-palette" id="shiftsPalette"></div>
+        </div>
+      </div>
+
+      <div class="panel" id="holidayPanel">
+        <div class="panel-header">
+          <span class="panel-title">Feriados</span>
+          <span class="panel-count" id="holidayCount">0</span>
+        </div>
+        <div class="add-row">
+          <input type="date" id="hDate">
+          <input type="text" id="hName" placeholder="Nome do feriado">
+          <button class="btn btn-add" onclick="addHoliday()">+</button>
+        </div>
+        <div class="holiday-list" id="holidayList"></div>
+      </div>
+
+    </section>
+
+    <!-- CALENDAR NAV -->
+    <section class="cal-nav">
+      <button class="nav-btn" onclick="prevMonth()">&#8592;</button>
+      <h2 id="monthTitle"></h2>
+      <button class="nav-btn" onclick="nextMonth()">&#8594;</button>
+      <button class="btn btn-today" onclick="goToday()">Hoje</button>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <!-- CALENDAR BODY -->
+    <section id="calBody"></section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+<footer class="footer">
+  <div class="footer-container">
+
+    <span>©2026</span>
+    <span>Criado por PontoStack</span>
+
+    <a href="https://wa.me/5571999991778" target="_blank" class="whatsapp-link">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png"  alt="WhatsApp">
+      71 9 9999 1778
+    </a>
+
+    <img src="./POSTOSTACK LOGO - small.png" width="100px" alt="PuntoStack">
+
+  </div>
+</footer>
+
+
+</html>
