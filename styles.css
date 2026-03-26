@@ -390,11 +390,11 @@ main {
 .edit-list::-webkit-scrollbar-thumb,
 .holiday-list::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
 
-.footer {
+ .footer {
   background-color: #111;
   color: #fff;
   padding: 15px;
-  position: fixed;
+  margin-top: 40px; /* dá um respiro do conteúdo */
   bottom: 0;
   width: 100%;
 }
